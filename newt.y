@@ -76,14 +76,20 @@ void yyerror(const char *msg);
 %token <sval>   IDENT
 %token          ASSIGN  /* := */
 %token          EQ      /* =  */
-%token          PLUS MINUS STAR SLASH CARET
-%token          LPAREN RPAREN
+%token          PLUS MINUS STAR SLASH SETDIFF CARET COMMA CARD
+%token          LPAREN RPAREN LBRACKET RBRACKET
+%token          UNION INTERSECT
+%token          IN
 %token          NEWLINE
 
 %type  <dval>   expr
 
  /* Operator precedence */
 %left EQ            /* mathematical equality */
+%left IN
+%left UNION
+%left INTERSECT SETDIFF
+%right CARD
 %left PLUS MINUS    /* additive */
 %left STAR SLASH    /* multiplicative */
 %right UMINUS       /* unary minus (pseudo-token) */

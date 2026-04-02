@@ -4,10 +4,12 @@
         token names and YYSTYPE union are provided by calc.tab.h,
         generated when bison is run with the -d flag
     */
+    #include <stdio.h>
 
     #include <stdlib.h>
     #include <string.h>
     #include "newt.tab.h"
+
 %}
 
 DIGIT       [0-9]
@@ -30,6 +32,14 @@ WHITESPACE  [ \t]+
 "^"     { return CARET; }
 "("     { return LPAREN; }
 ")"     { return RPAREN; }
+"{"     { return LBRACKET; }
+"}"     { return RBRACKET; }
+","     { return COMMA; }
+"|"     { return UNION; }
+"&"     { return INTERSECT; }
+"\\"    { return SETDIFF; }
+"#"     { return CARD; }
+"in"    { return IN; } /* keyword - must come before IDENT rule */
 
  /* Literals & Identifiers */
 {NUMBER} { 
